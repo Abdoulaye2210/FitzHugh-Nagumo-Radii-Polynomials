@@ -32,9 +32,9 @@ The coefficients are computed with interval arithmetic, which makes the conclusi
 
 ## Results
 
-![Phase plane, and the equilibria for all g](figure.png)
+<p align="center"><img src="figure.png" width="720" alt="Phase plane, and the equilibria for all g with their stability"></p>
 
-Left: the phase plane for $g=2$. The three equilibria are the points where the two curves cross. Right: the coordinate $x$ of all equilibria against $g$.
+(a) The phase plane for $g=2$. The three equilibria are the points where the blue and the orange curves cross. The separatrix consists of the two paths that end in the saddle. It divides the plane into the points that go to one stable equilibrium and those that go to the other. (b) The coordinate $x$ of all equilibria against $g$. Two of them appear at the fold, $g=1/4$. The upper one is unstable at first and becomes stable in a Hopf bifurcation at $g=0.2665$, where the trace of the matrix of derivatives is zero.
 
 The program starts at $g=2$ and decreases $g$ by 0.05. It proves the 35 equilibria down to $g=0.3$. Some of them:
 
@@ -54,6 +54,7 @@ The smallest radius is a proved bound for the error. There is no other equilibri
 |:---|:---|
 | `fhn_equilibria.py` | the proof in Python, with ball arithmetic (Arb, through python-flint) |
 | `figure.py` | draws `figure.png` |
+| `plotstyle.py` | the look of the figure |
 | `newton.m`, `myfunction.m`, `function_df.m` | Newton's method in MATLAB |
 | `int_Radii.m`, `int_myfunction.m`, `int_function_df.m` | the proof in MATLAB, with INTLAB |
 | `int_Radii_bis.m` | repeats the proof while $g$ decreases by 0.05 |

@@ -33,7 +33,7 @@ def draw():
     U, V = f(X) - Y, X - g0 * Y
     sx, sy = 7.4 / 6.05, 24 / 4.0
     n = np.hypot(U / sx, V / sy)
-    a.quiver(X, Y, U / n / sx, V / n / sy, color="#C6CDD3", angles="uv", scale=34, width=0.0032, headwidth=4, headlength=5, zorder=0)
+    a.quiver(X, Y, U / n / sx, V / n / sy, color="#D0D6DA", angles="uv", scale=34, width=0.0032, headwidth=4, headlength=5, zorder=0)
     x = np.linspace(-1.2, 6.2, 500)
     a.plot(x, f(x), color=BLUE, lw=2.4, zorder=3)
     a.plot(x, x / g0, color=ORANGE, lw=2.4, zorder=3)
@@ -48,17 +48,17 @@ def draw():
     a.plot(*line_s, color=BRICK, lw=2.0, ls=DASH, zorder=4)
     for start in ((0.2, 14), (5.9, 14.5), (2.2, -6.5), (-0.9, -5), (6.0, -6.5), (1.35, 0.4), (0.95, 0.75), (3.2, 15.2)):
         p = flow(start, 12)
-        a.plot(*p, color="#4D4D4D", lw=1.1, zorder=2)
-        arrow_on(a, *p, 0.32, "#4D4D4D")
+        a.plot(*p, color="#7B8288", lw=1.1, zorder=2)
+        arrow_on(a, *p, 0.32, "#7B8288")
     for i, c in enumerate(e):
-        a.plot(c, c / g0, "o", ms=8, mfc="white" if i == 1 else "black", mec="black", mew=1.4, zorder=6)
+        a.plot(c, c / g0, "o", ms=8, mfc="white" if i == 1 else DARK, mec="#5B6A75", mew=1.4, zorder=6)
     a.set_title("(a) the phase plane for $g=2$", loc="left")
-    callout(a, "stable", (0.52, 4.3), ([0], [0]), (0, 0), "black", 5)
-    callout(a, f"saddle, $x={e[1]:.3f}$", (2.75, 4.0), ([e[1]], [e[1] / g0]), (e[1], e[1] / g0), "black", 5)
-    callout(a, f"stable, $x={e[2]:.3f}$", (5.36, 8.3), ([e[2]], [e[2] / g0]), (e[2], e[2] / g0), "black", 5)
+    callout(a, "stable", (0.52, 4.3), ([0], [0]), (0, 0), DARK, 5)
+    callout(a, f"saddle, $x={e[1]:.3f}$", (2.75, 4.0), ([e[1]], [e[1] / g0]), (e[1], e[1] / g0), DARK, 5)
+    callout(a, f"stable, $x={e[2]:.3f}$", (5.36, 8.3), ([e[2]], [e[2] / g0]), (e[2], e[2] / g0), DARK, 5)
     inside = line_s[:, (np.abs(line_s[1] - 4) < 12)]
     callout(a, "separatrix", (2.75, -4.4), inside, (1.05, -2.6), BRICK, 1.2)
-    key(fig, [line(BLUE, r"$\dot x=0$", 2.4), line(ORANGE, r"$\dot y=0$", 2.4), line(BRICK, "separatrix", 2.0, DASH), line("#4D4D4D", "paths", 1.1)], 4, 3.77, 4.97)
+    key(fig, [line(BLUE, r"$\dot x=0$", 2.4), line(ORANGE, r"$\dot y=0$", 2.4), line(BRICK, "separatrix", 2.0, DASH), line("#7B8288", "paths", 1.1)], 4, 3.77, 4.97)
 
     g = np.r_[np.geomspace(0.25, 0.3, 300), np.linspace(0.3, 2.1, 400)[1:]]
     r = np.sqrt(np.maximum(4 - 1 / g, 0))
@@ -77,15 +77,15 @@ def draw():
         ax.plot(g, 3 - r, color=ORANGE, lw=2.0, ls=DASH)
         ax.plot([0, 2.1], [0, 0], color=NAVY, lw=2.4)
         ax.plot(G, Q, "o", color=BRICK, ms=ms, zorder=5)
-        ax.plot([0.25], [3], "s", color="black", ms=ms + 0.5, zorder=6)
-        ax.plot([hopf], [3 + np.sqrt(4 - 1 / hopf)], "D", color="black", ms=ms, zorder=6)
+        ax.plot([0.25], [3], "s", color=DARK, ms=ms + 0.5, zorder=6)
+        ax.plot([hopf], [3 + np.sqrt(4 - 1 / hopf)], "D", color=DARK, ms=ms, zorder=6)
     b.set(xlim=(0, 2.1), ylim=(-0.4, 5.6), xlabel="parameter $g$", ylabel="coordinate $x$ of the equilibria")
     b.set_title("(b) the equilibria for all $g$", loc="left")
     zoom.set(xlim=(0.245, 0.285), ylim=(2.2, 3.95), xticks=[0.25, 0.26, 0.27, 0.28], yticks=[2.5, 3.0, 3.5])
     magnify(b, zoom)
-    callout(zoom, "fold, $g=1/4$", (0.2605, 2.93), ([0.25], [3]), (0.25, 3), "black", 4)
-    callout(zoom, f"Hopf, $g={hopf:.4f}$", (0.2765, 3.12), ([hopf], [3 + np.sqrt(4 - 1 / hopf)]), (hopf, 3.5), "black", 4)
-    key(fig, [line(NAVY, "stable", 2.4), line(ORANGE, "unstable", 2.0, DASH), line(BRICK, "proved", 0, marker="o", ms=5.5), line("black", "fold", 0, marker="s", ms=5.5), line("black", "Hopf bifurcation", 0, marker="D", ms=5)], 5, 3.6, 0.52,
+    callout(zoom, "fold, $g=1/4$", (0.2605, 2.93), ([0.25], [3]), (0.25, 3), DARK, 4)
+    callout(zoom, f"Hopf, $g={hopf:.4f}$", (0.2765, 3.12), ([hopf], [3 + np.sqrt(4 - 1 / hopf)]), (hopf, 3.5), DARK, 4)
+    key(fig, [line(NAVY, "stable", 2.4), line(ORANGE, "unstable", 2.0, DASH), line(BRICK, "proved", 0, marker="o", ms=5.5), line(DARK, "fold", 0, marker="s", ms=5.5), line(DARK, "Hopf bifurcation", 0, marker="D", ms=5)], 5, 3.6, 0.52,
         columnspacing=1.0, handletextpad=0.4)
     return fig
 

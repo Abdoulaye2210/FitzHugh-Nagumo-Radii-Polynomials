@@ -55,8 +55,8 @@ The smallest radius is a proved bound for the error. There is no other equilibri
 | `fhn_equilibria.py` | the proof in Python, with ball arithmetic (Arb, through python-flint) |
 | `figure.py` | draws `figure.png` |
 | `plotstyle.py` | the look of the figure |
-| `newton.m`, `myfunction.m`, `function_df.m` | Newton's method in MATLAB |
-| `int_Radii.m`, `int_myfunction.m`, `int_function_df.m` | the proof in MATLAB, with INTLAB |
+| `newton.m`<br>`myfunction.m`<br>`function_df.m` | Newton's method in MATLAB |
+| `int_Radii.m`<br>`int_myfunction.m`<br>`int_function_df.m` | the proof in MATLAB, with INTLAB |
 | `int_Radii_bis.m` | repeats the proof while $g$ decreases by 0.05 |
 | `FitzHugh_Nagumo.zip` | the MATLAB files together |
 
